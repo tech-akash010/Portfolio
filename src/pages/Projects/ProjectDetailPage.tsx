@@ -67,14 +67,14 @@ export const ProjectDetailPage: React.FC = () => {
   const nextProject = currentIndex < projectsList.length - 1 ? projectsList[currentIndex + 1] : null;
 
   return (
-    <article className="pt-36 sm:pt-40 md:pt-44 pb-24 px-6 sm:px-8 md:px-12 max-w-5xl mx-auto min-h-screen">
+    <article className="pt-28 sm:pt-36 md:pt-44 pb-20 px-5 sm:px-8 md:px-12 max-w-5xl mx-auto min-h-screen">
       {/* Top Back Navigation Bar */}
-      <div className="flex items-center justify-between border-b border-[#ffffff]/15 pb-4 mb-8">
+      <div className="flex items-center justify-between border-b border-[#ffffff]/15 pb-4 mb-6 sm:mb-8">
         <Link
           to={`/projects/${category}`}
           onMouseEnter={() => setCursorType('hover')}
           onMouseLeave={resetCursor}
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#e5e5e5]/70 hover:text-[#fca311] transition-colors"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#e5e5e5]/70 hover:text-[#fca311] transition-colors py-1"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to {isDesign ? 'Design Archive' : 'Tech Archive'}</span>
@@ -86,7 +86,7 @@ export const ProjectDetailPage: React.FC = () => {
       </div>
 
       {/* Hero Header */}
-      <header className="space-y-4 mb-10">
+      <header className="space-y-3.5 sm:space-y-4 mb-8 sm:mb-10">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
           <span className="px-3 py-1 rounded bg-[#ffffff]/10 border border-[#ffffff]/15 text-[#ffffff] uppercase font-bold">
             {project.category}
@@ -96,24 +96,24 @@ export const ProjectDetailPage: React.FC = () => {
           </span>
         </div>
 
-        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#ffffff] leading-tight">
+        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#ffffff] leading-tight">
           {project.title}
         </h1>
 
-        <p className="font-editorial italic text-xl sm:text-2xl text-[#e5e5e5]/80 max-w-3xl leading-relaxed">
+        <p className="font-editorial italic text-lg sm:text-2xl text-[#e5e5e5]/80 max-w-3xl leading-relaxed">
           {project.tagline}
         </p>
 
         {/* Quick External CTAs if Technology project */}
         {!isDesign && (
-          <div className="flex flex-wrap items-center gap-4 pt-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3 w-full sm:w-auto">
             <a
               href={(project as TechProject).githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => setCursorType('external')}
               onMouseLeave={resetCursor}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ffffff]/10 border border-[#ffffff]/15 text-[#ffffff] font-mono text-xs uppercase tracking-wider hover:bg-[#fca311] hover:text-[#000000] hover:border-[#fca311] transition-colors"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-full bg-[#ffffff]/10 border border-[#ffffff]/15 text-[#ffffff] font-mono text-xs uppercase tracking-wider hover:bg-[#fca311] hover:text-[#000000] hover:border-[#fca311] transition-colors text-center"
             >
               <GithubIcon className="w-4 h-4" />
               <span>Source Repository</span>
@@ -127,7 +127,7 @@ export const ProjectDetailPage: React.FC = () => {
                 rel="noopener noreferrer"
                 onMouseEnter={() => setCursorType('external')}
                 onMouseLeave={resetCursor}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#ffffff]/30 text-[#ffffff] font-mono text-xs uppercase tracking-wider hover:border-[#fca311] hover:text-[#fca311] transition-colors"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-full border border-[#ffffff]/30 text-[#ffffff] font-mono text-xs uppercase tracking-wider hover:border-[#fca311] hover:text-[#fca311] transition-colors text-center"
               >
                 <ExternalLink className="w-4 h-4 text-[#fca311]" />
                 <span>Live Application</span>

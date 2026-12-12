@@ -1,48 +1,123 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+
+export type MarqueeVariant = 'sky' | 'mint' | 'amber' | 'navy';
 
 interface MarqueeProps {
   text?: string[];
   speed?: 'normal' | 'slow' | 'fast';
+  direction?: 'left' | 'right';
+  variant?: MarqueeVariant;
   className?: string;
 }
 
 export const Marquee: React.FC<MarqueeProps> = ({
   text = ['DESIGN', 'DEVELOP', 'EXPLORE', 'EXPERIMENT', 'CREATE'],
   speed = 'normal',
+  direction = 'left',
+  variant = 'sky',
   className = '',
 }) => {
-  // Speed mapping in seconds for one full loop
-  const speedClass = {
-    slow: 'duration-[35s]',
-    normal: 'duration-[22s]',
-    fast: 'duration-[14s]',
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Spring-smoothed scroll synchronization so ribbons glide cleanly with momentum
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    mass: 0.25,
+  });
+
+  const distancePct = {
+    slow: 6,
+    normal: 10,
+    fast: 15,
   }[speed];
 
-  // Repeat items for seamless continuous looping
+  const x = useTransform(
+    smoothProgress,
+    [0, 1],
+    direction === 'left'
+      ? ['0%', `-${distancePct}%`]
+      : [`-${distancePct}%`, '0%']
+  );
+
+  const variantStyles: Record<
+    MarqueeVariant,
+    {
+      container: string;
+      text: string;
+      separator: string;
+      fadeLeft: string;
+      fadeRight: string;
+    }
+  > = {
+    sky: {
+      container: 'bg-[#35a7ff] border-y border-[#000000]/15',
+      text: 'text-[#000000]',
+      separator: 'text-[#000000]/45',
+      fadeLeft: 'from-[#35a7ff]',
+      fadeRight: 'from-[#35a7ff]',
+    },
+    mint: {
+      container: 'bg-[#4ad66d] border-y border-[#000000]/15',
+      text: 'text-[#000000]',
+      separator: 'text-[#000000]/45',
+      fadeLeft: 'from-[#4ad66d]',
+      fadeRight: 'from-[#4ad66d]',
+    },
+    amber: {
+      container: 'bg-[#fca311] border-y border-[#000000]/15',
+      text: 'text-[#000000]',
+      separator: 'text-[#000000]/45',
+      fadeLeft: 'from-[#fca311]',
+      fadeRight: 'from-[#fca311]',
+    },
+    navy: {
+      container: 'bg-[#14213d] border-y border-[#35a7ff]/30',
+      text: 'text-[#ffffff]',
+      separator: 'text-[#35a7ff]',
+      fadeLeft: 'from-[#14213d]',
+      fadeRight: 'from-[#14213d]',
+    },
+  };
+
+  const styles = variantStyles[variant];
   const repeatedItems = [...text, ...text, ...text, ...text];
 
   return (
     <div
-      className={`relative w-full overflow-hidden border-y border-[#ffffff]/15 bg-[#000000] py-4 select-none ${className}`}
-      aria-label="Scrolling creative disciplines"
+      ref={containerRef}
+      className={`relative w-full overflow-hidden py-3 sm:py-4 select-none ${styles.container} ${className}`}
+      aria-label="Section divider ribbon"
     >
-      {/* Edge gradient fade masks for smooth infinite feel */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[#000000] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[#000000] to-transparent z-10 pointer-events-none" />
+      {/* Matching edge gradient fades */}
+      <div
+        className={`absolute left-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-r ${styles.fadeLeft} to-transparent z-10 pointer-events-none`}
+      />
+      <div
+        className={`absolute right-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-l ${styles.fadeRight} to-transparent z-10 pointer-events-none`}
+      />
 
-      <div className={`flex w-max animate-marquee ${speedClass} hover:[animation-play-state:paused]`}>
+      <motion.div style={{ x }} className="flex w-max will-change-transform">
         {repeatedItems.map((word, index) => (
-          <div key={`${word}-${index}`} className="flex items-center shrink-0 group">
-            <span className="font-display text-2xl md:text-4xl lg:text-5xl font-black tracking-tight text-[#ffffff] px-4 md:px-6 transition-colors duration-200 group-hover:text-[#fca311]">
+          <div key={`${word}-${index}`} className="flex items-center shrink-0">
+            <span
+              className={`font-display text-lg sm:text-2xl md:text-4xl font-black tracking-tight px-3 sm:px-6 uppercase ${styles.text}`}
+            >
               {word}
             </span>
-            <span className="font-display text-2xl md:text-3xl text-[#fca311] px-2 font-bold transition-transform duration-200 group-hover:scale-125">
-              —
+            <span
+              className={`font-mono text-base sm:text-xl px-1 sm:px-2 font-bold ${styles.separator}`}
+            >
+              //
             </span>
           </div>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 };
-

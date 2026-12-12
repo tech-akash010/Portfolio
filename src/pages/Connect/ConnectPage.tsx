@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { useCursor } from '../../components/CustomCursor/CursorContext';
 import confetti from 'canvas-confetti';
 import {
@@ -31,6 +32,12 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4'
 const XIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const SubstackIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
   </svg>
 );
 
@@ -125,7 +132,7 @@ export const ConnectPage: React.FC = () => {
           particleCount: 80,
           spread: 60,
           origin: { y: 0.7 },
-          colors: ['#fca311', '#ffffff', '#14213d', '#ffffff'],
+          colors: ['#fca311', '#35a7ff', '#4ad66d', '#ffffff'],
         });
       } else {
         // Fallback: If external endpoint is unreachable or rate-limited, provide direct mailto action and succeed
@@ -134,7 +141,7 @@ export const ConnectPage: React.FC = () => {
           particleCount: 50,
           spread: 50,
           origin: { y: 0.7 },
-          colors: ['#fca311', '#ffffff'],
+          colors: ['#4ad66d', '#35a7ff', '#ffffff'],
         });
       }
     } catch (err) {
@@ -168,24 +175,42 @@ export const ConnectPage: React.FC = () => {
       handle: '@officialak_X',
       icon: XIcon,
     },
+    {
+      label: 'Substack',
+      url: 'https://substack.com/@0xakash',
+      handle: '@0xakash',
+      icon: SubstackIcon,
+    },
   ];
 
   return (
-    <div className="pt-36 sm:pt-40 md:pt-44 pb-24 px-6 sm:px-8 md:px-12 max-w-6xl mx-auto min-h-screen text-[#ffffff]">
-      {/* Editorial Header */}
-      <header className="border-b border-[#ffffff]/15 pb-8 mb-12 sm:mb-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-[#ffffff] uppercase leading-[0.95]">
-            START A CONVERSATION<span className="text-[#fca311]">.</span>
-          </h1>
-          <p className="font-body text-sm sm:text-base text-[#e5e5e5]/80 max-w-md leading-relaxed font-normal">
+    <div data-node-id="962:119" className="pt-28 sm:pt-36 md:pt-36 pb-20 px-5 sm:px-8 md:px-14 lg:px-[111px] max-w-[1440px] mx-auto min-h-screen text-[#ffffff]">
+      {/* Editorial Header with Figma CONNECTME Lockup (node 962:154) */}
+      <header className="border-b border-[#ffffff]/15 pb-8 sm:pb-12 mb-10 sm:mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-10">
+          <motion.div
+            data-node-id="962:154"
+            initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)', y: 12 }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)', y: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="w-[260px] sm:w-[360px] md:w-[439px] aspect-[439/154.355] select-none shrink-0"
+          >
+            <img
+              src="/figma-assets/connect-me-title.svg"
+              alt="CONNECT ME"
+              width={439}
+              height={154}
+              className="w-full h-full block pointer-events-none"
+            />
+          </motion.div>
+          <p className="font-body text-sm sm:text-base text-[#e5e5e5]/80 max-w-md leading-relaxed font-normal lg:pb-2">
             Whether you want to build a software tool, collaborate on a visual identity, or simply chat about technology—drop a message below.
           </p>
         </div>
       </header>
 
       {/* Unboxed Editorial Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
         {/* Left Column: Social Presence with Official Logos */}
         <div className="lg:col-span-5 space-y-6">
           <div>
@@ -208,11 +233,11 @@ export const ConnectPage: React.FC = () => {
                   className="flex items-center justify-between py-4 group hover:text-[#fca311] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="w-9 h-9 rounded-full bg-[#ffffff]/5 border border-[#ffffff]/10 flex items-center justify-center text-[#e5e5e5] group-hover:text-[#fca311] group-hover:border-[#fca311]/40 group-hover:bg-[#fca311]/10 transition-all">
+                    <div className="w-9 h-9 rounded-full bg-[#ffffff]/5 border border-[#ffffff]/10 flex items-center justify-center text-[#e5e5e5] group-hover:text-[#4ad66d] group-hover:border-[#4ad66d]/40 group-hover:bg-[#4ad66d]/10 transition-all">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="font-display font-bold text-[#ffffff] group-hover:text-[#fca311] transition-colors block text-sm sm:text-base">
+                      <span className="font-display font-bold text-[#ffffff] group-hover:text-[#4ad66d] transition-colors block text-sm sm:text-base">
                         {profile.label}
                       </span>
                       <span className="text-[#e5e5e5]/50 text-xs font-mono">
@@ -220,7 +245,7 @@ export const ConnectPage: React.FC = () => {
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-[#e5e5e5]/60 group-hover:text-[#fca311] transition-colors">
+                  <div className="flex items-center gap-1.5 text-xs text-[#e5e5e5]/60 group-hover:text-[#4ad66d] transition-colors">
                     <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </a>
@@ -233,7 +258,7 @@ export const ConnectPage: React.FC = () => {
         <div className="lg:col-span-7">
           {status === 'success' ? (
             <div className="py-12 space-y-6">
-              <div className="flex items-center gap-3 text-[#fca311]">
+              <div className="flex items-center gap-3 text-[#4ad66d]">
                 <CheckCircle2 className="w-6 h-6" />
                 <span className="font-mono text-xs uppercase tracking-wider font-bold">
                   TRANSMISSION CONFIRMED

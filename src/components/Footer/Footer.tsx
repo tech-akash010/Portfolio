@@ -1,241 +1,265 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useCursor } from '../CustomCursor/CursorContext';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useCursor } from '../CustomCursor/CursorContext';
+import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const { setCursorType, resetCursor } = useCursor();
-  const footerRef = useRef<HTMLElement>(null);
-  const [isWaving, setIsWaving] = useState(false);
-  const hasTriggeredInitialWave = useRef(false);
-
-  // Pure white background with black Swiss typography
-  const footerBg = 'bg-[#ffffff] text-[#000000] border-t border-[#000000]/15';
-  const bottomBarBg = 'bg-[#ffffff] border-t border-[#000000]/10 text-[#000000]/60';
-  const letterFill = '#000000';
-  const dividerColor = 'border-[#000000]/15';
-
-  const triggerWave = () => {
-    setIsWaving(true);
-    setTimeout(() => {
-      setIsWaving(false);
-    }, 1500);
-  };
-
-  useEffect(() => {
-    // IntersectionObserver to trigger wave whenever footer scrolls into view
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          triggerWave();
-        }
-      },
-      { rootMargin: '0px 0px 120px 0px', threshold: 0.1 }
-    );
-
-    if (footerRef.current) {
-      observer.observe(footerRef.current);
-    }
-
-    // Trigger wave once shortly after mount if already visible
-    const timer = setTimeout(() => {
-      if (!hasTriggeredInitialWave.current) {
-        hasTriggeredInitialWave.current = true;
-        triggerWave();
-      }
-    }, 400);
-
-    return () => {
-      observer.disconnect();
-      clearTimeout(timer);
-    };
-  }, []);
+  const [copied, setCopied] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Kinetic wave animation with motion blur on SVG letterforms
-  const letterVariants = {
-    idle: {
-      y: 0,
-      filter: 'blur(0px)',
-      opacity: 1,
-    },
-    wave: (i: number) => ({
-      y: [0, -32, 10, -4, 0],
-      filter: ['blur(0px)', 'blur(10px)', 'blur(2.5px)', 'blur(0.5px)', 'blur(0px)'],
-      opacity: [1, 0.78, 0.95, 1, 1],
-      transition: {
-        duration: 1.05,
-        delay: i * 0.09,
-        times: [0, 0.36, 0.7, 0.86, 1],
-        ease: [0.22, 1, 0.36, 1] as const,
-      },
-    }),
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('akashhofficial@gmail.com');
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = 'mailto:akashhofficial@gmail.com';
+    }
   };
 
-  const letters = [
+  const navLinks = [
+    { index: '01', name: 'HOME', path: '/' },
+    { index: '02', name: 'WORK', path: '/projects' },
+    { index: '03', name: 'ABOUT', path: '/about' },
+    { index: '04', name: 'BLOGS', path: '/blog' },
+    { index: '05', name: 'CONNECT', path: '/connect' },
+  ];
+
+  const socials = [
     {
-      id: 'A1',
-      name: 'A',
-      d: 'M218.80 180L197 180L173.60 147L45.60 147L22.20 180L0.60 180L97.80 43.60L121.40 43.60L218.80 180M109.60 56.20L55 133.60L164.20 133.60L109.60 56.20',
+      name: 'Behance',
+      href: 'https://www.behance.net/',
+      icon: '/figma-assets/07c2a.png',
+      boxClass: 'w-11 h-11 sm:w-12 sm:h-12',
+      imgClass: 'w-full h-full object-contain',
     },
     {
-      id: 'K',
-      name: 'K',
-      d: 'M252.80 140L252.80 180L234.80 180L234.80 43.60L252.80 43.60L252.80 123.60L291.60 98.20L381.80 43.60L408 43.60L320.20 99L410.60 180L386.40 180L305.20 107.80L252.80 140',
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/akashkundu010/',
+      icon: '/figma-assets/02052.png',
+      boxClass: 'w-11 h-11 sm:w-12 sm:h-12 overflow-hidden',
+      imgClass: 'w-[118%] h-[118%] max-w-none object-cover -ml-[9%] -mt-[9%]',
     },
     {
-      id: 'A2',
-      name: 'A',
-      d: 'M636.80 180L615 180L591.60 147L463.60 147L440.20 180L418.60 180L515.80 43.60L539.40 43.60L636.80 180M527.60 56.20L473 133.60L582.20 133.60L527.60 56.20',
-    },
-    {
-      id: 'S',
-      name: 'S',
-      d: 'M824.60 144.80Q824.60 158.60 817.30 166.50Q810 174.40 791.80 178.30Q773.60 182.20 741.20 182.20Q719.20 182.20 693.60 179.50Q668 176.80 650 173L652.80 158Q671.80 162 697.60 164.70Q723.40 167.40 744.80 167.40Q770.80 167.40 784.40 164.90Q798 162.40 802.60 157.80Q807.20 153.20 807.20 144.40Q807.20 132.20 800.50 127.90Q793.80 123.60 777 121.60L698.40 114Q672.40 111.80 660.20 104.20Q648 96.60 648 78.80Q648 58.40 666.30 49.90Q684.60 41.40 730 41.40Q750 41.40 775.30 43.90Q800.60 46.40 818.60 50.20L815.60 64.60Q798.20 61.20 772.50 58.70Q746.80 56.20 726.80 56.20Q701.20 56.20 687.90 58.50Q674.60 60.80 669.90 65.30Q665.20 69.80 665.20 78.40Q665.20 89.20 672.60 93.20Q680 97.20 697.60 99L773.80 106.40Q786.60 107.60 795.10 109.60Q803.60 111.60 810.70 115.70Q817.80 119.80 821.20 127Q824.60 134.20 824.60 144.80',
-    },
-    {
-      id: 'H',
-      name: 'H',
-      d: 'M869.80 116.60L869.80 180L851.80 180L851.80 43.60L869.80 43.60L869.80 101L1016.40 101L1016.40 43.60L1034.40 43.60L1034.40 180L1016.40 180L1016.40 116.60',
+      name: 'Instagram',
+      href: 'https://www.instagram.com/0x.akash/',
+      icon: '/figma-assets/83f46.png',
+      boxClass: 'w-10 h-10 sm:w-[46px] sm:h-[46px] overflow-hidden',
+      imgClass: 'w-[119%] h-[119%] max-w-none object-cover -ml-[9.5%] -mt-[9.5%]',
     },
   ];
 
-  const navLinks = [
-    { name: 'HOME', path: '/' },
-    { name: 'WORKS', path: '/projects' },
-    { name: 'TECHNOLOGY', path: '/projects/tech' },
-    { name: 'DESIGN', path: '/projects/design' },
-    { name: 'ABOUT', path: '/about' },
-    { name: 'CONNECT', path: '/connect' },
-  ];
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer ref={footerRef} className={`relative ${footerBg} overflow-hidden transition-colors duration-500`}>
-      {/* Subtle Swiss grid in footer background */}
-      <div
-        className="absolute inset-0 opacity-5 pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-16 pb-8">
-        {/* Top Info Strip: Perspective + Back to Top */}
-        <div className={`flex flex-col md:flex-row md:items-end justify-between border-b ${dividerColor} pb-10 gap-6`}>
-          <div className="max-w-2xl space-y-2">
-            <h3 className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#000000] uppercase leading-[0.92]">
-              THINK. CREATE. BUILD<span className="text-[#fca311]">.</span>
-            </h3>
-            <p className="font-body text-sm sm:text-base text-[#000000]/70 max-w-xl leading-relaxed pt-1 font-normal">
-              Akash Kundu — Engineering high-performance software systems and art-directed visual identities at the intersection of aesthetic precision and computational logic.
-            </p>
-          </div>
-
-          <button
-            onClick={scrollToTop}
-            onMouseEnter={() => setCursorType('hover')}
-            onMouseLeave={resetCursor}
-            className="group self-start md:self-auto flex items-center gap-3 px-6 py-3.5 rounded-full border border-[#000000]/20 hover:border-[#fca311] hover:bg-[#fca311]/10 transition-all duration-300 cursor-pointer"
-            aria-label="Back to top"
+    <footer className="relative bg-[#ffffff] text-[#000000] border-t border-[#000000]/15 overflow-hidden">
+      <div className="relative max-w-[1440px] mx-auto w-full px-5 sm:px-10 md:px-14 lg:px-16 pt-12 sm:pt-16 pb-2">
+        {/* Main Footer Split: Far-Left Connect + Far-Right Nav & Socials */}
+        <div className="flex flex-col md:flex-row justify-between items-start gap-12 lg:gap-16">
+          {/* Far Left: Let's Connect + Email + Actions + Statement */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-7 max-w-xl"
           >
-            <span className="font-mono text-xs tracking-wider uppercase text-[#000000] font-bold group-hover:text-[#fca311]">
-              BACK TO TOP
-            </span>
-            <div className="w-7 h-7 rounded-full flex items-center justify-center transition-transform group-hover:-translate-y-0.5 bg-[#000000] text-[#ffffff] group-hover:bg-[#fca311] group-hover:text-[#000000]">
-              <ArrowUp className="w-3.5 h-3.5" />
-            </div>
-          </button>
-        </div>
-
-        {/* Clean Minimalist Directory Strip: Navigation + Direct Contact */}
-        <div className={`py-8 border-b ${dividerColor} flex flex-col md:flex-row md:items-center justify-between gap-6`}>
-          {/* Navigation Links */}
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-wider font-medium">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
+            <div className="space-y-2">
+              <span className="font-big-shoulders font-bold text-2xl sm:text-3xl tracking-tight text-[#ff8c00] block">
+                Let’s Connect
+              </span>
+              <a
+                href="mailto:akashhofficial@gmail.com"
                 onMouseEnter={() => setCursorType('hover')}
                 onMouseLeave={resetCursor}
-                className="text-[#000000]/70 hover:text-[#000000] transition-colors flex items-center gap-1 group py-1"
+                className="group inline-flex items-center gap-3 font-display font-bold text-xl sm:text-3xl md:text-[32px] tracking-tight text-[#000000] hover:text-[#ff8c00] transition-colors break-all sm:break-normal"
               >
-                <span className="text-[#fca311] font-bold group-hover:translate-x-0.5 transition-transform">/</span>
-                <span className="group-hover:font-bold">{link.name}</span>
+                <span className="relative">
+                  akashhofficial@gmail.com
+                  <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#ff8c00] transition-all duration-300 group-hover:w-full" />
+                </span>
+                <img
+                  src="/figma-assets/af2e3.png"
+                  alt=""
+                  width={39}
+                  height={39}
+                  className="w-7 h-7 sm:w-9 sm:h-9 object-contain shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </a>
+            </div>
+
+            <p className="font-questrial text-sm sm:text-base text-[#000000]/65 leading-relaxed max-w-md">
+              Crafting expressive brand identities, editorial design systems, and tactile web experiences where engineering clarity meets visual direction.
+            </p>
+
+            {/* Action Pills: Copy Email, Start a Project, Back to Top */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={handleCopyEmail}
+                onMouseEnter={() => setCursorType('hover')}
+                onMouseLeave={resetCursor}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border transition-colors cursor-pointer min-h-[40px] font-mono text-[11px] uppercase tracking-wider font-bold ${copied
+                    ? 'border-[#4ad66d] bg-[#4ad66d]/15 text-[#000000]'
+                    : 'border-[#000000]/20 hover:border-[#000000] hover:bg-[#000000]/[0.04] text-[#000000]'
+                  }`}
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#15803d]" />
+                    <span>COPIED EMAIL</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-[#000000]/70" />
+                    <span>COPY EMAIL</span>
+                  </>
+                )}
+              </motion.button>
+
+              <Link
+                to="/connect"
+                onMouseEnter={() => setCursorType('hover')}
+                onMouseLeave={resetCursor}
+                className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#000000] text-[#ffffff] hover:bg-[#ff8c00] hover:text-[#000000] transition-colors min-h-[40px] font-mono text-[11px] uppercase tracking-wider font-bold"
+              >
+                <span>PROJECT INQUIRY</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
-            ))}
-          </nav>
 
-          {/* Direct Email Action */}
-          <div className="flex items-center gap-4 font-mono text-xs">
-            <a
-              href="mailto:contact@akashkundu.dev"
-              onMouseEnter={() => setCursorType('hover')}
-              onMouseLeave={resetCursor}
-              className="font-display font-bold text-base sm:text-lg text-[#000000] hover:text-[#fca311] transition-colors flex items-center gap-1.5 group"
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={scrollToTop}
+                onMouseEnter={() => setCursorType('hover')}
+                onMouseLeave={resetCursor}
+                className="group inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full border border-[#000000]/20 hover:border-[#ff8c00] hover:bg-[#ff8c00]/10 transition-colors cursor-pointer min-h-[40px]"
+                aria-label="Back to top"
+              >
+                <span className="font-mono text-[11px] tracking-wider uppercase text-[#000000] font-bold">
+                  TOP
+                </span>
+                <span className="w-6 h-6 rounded-full flex items-center justify-center bg-[#000000] text-[#ffffff] group-hover:bg-[#ff8c00] group-hover:text-[#000000] transition-colors">
+                  <ArrowUp className="w-3 h-3" />
+                </span>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Far Right: Vertical Nav Stack + FOLLOW ME Social Icons */}
+          <div className="flex flex-col items-start md:items-end gap-10 w-full md:w-auto">
+            <div className="flex flex-col items-start md:items-end gap-3 w-full md:w-auto">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#000000]/45">
+                DIRECTORY
+              </span>
+              <nav
+                aria-label="Footer Navigation"
+                className="flex flex-col items-start md:items-end gap-2 font-big-shoulders font-medium text-2xl sm:text-[32px] leading-none tracking-tight text-[#000000]"
+              >
+                {navLinks.map((link, idx) => (
+                  <motion.div
+                    key={link.path}
+                    initial={{ opacity: 0, x: 14 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <Link
+                      to={link.path}
+                      onMouseEnter={() => setCursorType('hover')}
+                      onMouseLeave={resetCursor}
+                      className="group inline-flex items-baseline gap-2.5 hover:text-[#ff8c00] transition-colors py-0.5"
+                    >
+                      <span className="font-mono text-[10px] tracking-widest text-[#000000]/35 group-hover:text-[#ff8c00] transition-colors">
+                        {link.index}
+                      </span>
+                      <span className="transition-transform duration-300 group-hover:-translate-x-1">
+                        {link.name}
+                      </span>
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-3 flex flex-col items-start md:items-end"
             >
-              <span>contact@akashkundu.dev</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </a>
+              <span className="font-big-shoulders font-medium text-2xl sm:text-[30px] leading-none tracking-tight text-[#000000]">
+                FOLLOW ME
+              </span>
+              <div className="flex items-center gap-3">
+                {socials.map((s) => (
+                  <motion.a
+                    key={s.name}
+                    whileHover={{ y: -3, scale: 1.06 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    onMouseEnter={() => setCursorType('external')}
+                    onMouseLeave={resetCursor}
+                    className={`${s.boxClass} relative hover:opacity-80 transition-opacity block`}
+                  >
+                    <img src={s.icon} alt={s.name} className={s.imgClass} />
+                  </motion.a>
+                ))}
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.06 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                  href="https://substack.com/@0xakash"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Substack"
+                  onMouseEnter={() => setCursorType('external')}
+                  onMouseLeave={resetCursor}
+                  className="w-10 h-10 sm:w-[44px] sm:h-[44px] rounded-[9px] bg-[#000000] text-[#ffffff] hover:bg-[#ff6d1f] transition-colors flex items-center justify-center shrink-0"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+                  </svg>
+                </motion.a>
+              </div>
+            </motion.div>
           </div>
+        </div>
+
+        {/* Hairline Copyright & Cadence Row */}
+        <div className="mt-12 sm:mt-14 pt-4 border-t border-[#000000]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#000000]/50">
+          <span>&copy; {currentYear} AKASH KUNDU. ALL RIGHTS RESERVED.</span>
+          <span>THINK &middot; CREATE &middot; BUILD</span>
         </div>
       </div>
 
-      {/* Full-Bleed Name Stage: AKASH with Motion Blur & Kinetic Wave */}
-      <div className="relative w-full overflow-visible select-none leading-none pt-8 pb-4">
-        <svg
-          viewBox="0.6 41.4 1033.8 140.8"
-          className="w-full h-auto block overflow-visible cursor-pointer"
-          aria-label="AKASH"
-          role="img"
-          onClick={triggerWave}
-          onMouseEnter={triggerWave}
+      {/* Bottom Full-Bleed AKASH Panchang Display Wordmark (shifted slightly upward) */}
+      <div className="relative w-full overflow-hidden select-none pt-3 sm:pt-4 pb-6 sm:pb-8 leading-none">
+        <motion.p
+          initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          viewport={{ once: true, margin: '-20px' }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="font-panchang text-[20vw] sm:text-[18.2vw] font-normal text-[#000000] text-center tracking-[-0.04em] leading-[0.82] whitespace-nowrap -translate-y-1 sm:-translate-y-2"
         >
-          {letters.map((letter, idx) => (
-            <motion.g
-              key={letter.id}
-              custom={idx}
-              initial="idle"
-              animate={isWaving ? 'wave' : 'idle'}
-              variants={letterVariants}
-              whileHover={{
-                y: -18,
-                filter: 'blur(0px)',
-                transition: { type: 'spring', stiffness: 500, damping: 14 },
-              }}
-              style={{ willChange: 'transform, filter' }}
-              className="cursor-pointer"
-            >
-              <motion.path
-                d={letter.d}
-                fill={letterFill}
-                whileHover={{
-                  fill: '#fca311',
-                  transition: { duration: 0.15 },
-                }}
-                className="transition-colors duration-200"
-              />
-            </motion.g>
-          ))}
-        </svg>
-      </div>
-
-      {/* Bottommost Legal / Copyright Bar */}
-      <div className={`relative w-full ${bottomBarBg} transition-colors duration-500`}>
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-4 flex flex-col sm:flex-row items-center justify-between font-mono text-[11px] gap-3">
-          <div>
-            © {new Date().getFullYear()} AKASH KUNDU. ALL RIGHTS RESERVED.
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#fca311] animate-pulse" />
-            <span>KOLKATA, INDIA • OPEN FOR SELECT COMMISSIONS</span>
-          </div>
-        </div>
+          AKASH
+        </motion.p>
       </div>
     </footer>
   );

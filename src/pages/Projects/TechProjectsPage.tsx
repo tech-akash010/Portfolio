@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { techProjects } from '../../data/projectsData';
 import { TechSubcategory } from '../../types/project';
 import { useCursor } from '../../components/CustomCursor/CursorContext';
-import { ArrowUpRight, Code2, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -31,28 +31,24 @@ export const TechProjectsPage: React.FC = () => {
   });
 
   return (
-    <div className="pt-36 sm:pt-40 md:pt-44 pb-24 px-6 sm:px-8 md:px-12 max-w-7xl mx-auto min-h-screen text-[#ffffff]">
+    <div className="pt-28 sm:pt-36 md:pt-44 pb-20 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto min-h-screen text-[#ffffff]">
       {/* Editorial Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="border-b border-[#ffffff]/15 pb-8 mb-10"
+        className="border-b border-[#ffffff]/15 pb-6 sm:pb-8 mb-8 sm:mb-10"
       >
-        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#fca311] mb-3 font-semibold">
-          <Code2 className="w-3.5 h-3.5 text-[#fca311]" />
-          <span>PRODUCTION ARCHIVES // COMPUTATIONAL SYSTEMS</span>
-        </div>
-        <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-[#ffffff]">
+        <h1 className="font-display text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-[#ffffff]">
           TECHNOLOGY PROJECTS<span className="text-[#fca311]">.</span>
         </h1>
-        <p className="font-editorial italic text-xl sm:text-2xl text-[#e5e5e5]/80 mt-3 max-w-2xl leading-relaxed">
+        <p className="font-editorial italic text-base sm:text-xl md:text-2xl text-[#e5e5e5]/80 mt-2 sm:mt-3 max-w-2xl leading-relaxed">
           Open-source software systems, developer platforms, AST compilers, and cognitive learning engines.
         </p>
       </motion.div>
 
-      {/* Category Filter Pills (Minimal Unboxed Line) */}
-      <div className="flex flex-wrap items-center gap-2 mb-12">
+      {/* Category Filter Pills (Mobile swipeable pill bar) */}
+      <div className="flex items-center gap-2 mb-8 sm:mb-12 overflow-x-auto scrollbar-none pb-2 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
         {CATEGORIES.map((cat) => {
           const count = cat === 'All' ? techProjects.length : techProjects.filter(p => p.subcategory === cat).length;
           if (cat !== 'All' && count === 0) return null;
@@ -61,7 +57,7 @@ export const TechProjectsPage: React.FC = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`relative px-4 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer z-10 ${
+              className={`relative shrink-0 px-3.5 sm:px-4 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer z-10 ${
                 isActive ? 'text-[#000000] font-bold' : 'text-[#e5e5e5]/70 hover:text-[#ffffff] bg-[#14213d]/40 border border-[#ffffff]/10'
               }`}
             >
@@ -69,7 +65,7 @@ export const TechProjectsPage: React.FC = () => {
                 <motion.span
                   layoutId="activeTechFilter"
                   transition={{ type: 'spring', stiffness: 450, damping: 30 }}
-                  className="absolute inset-0 bg-[#fca311] rounded-full z-[-1] shadow-md shadow-[#fca311]/25"
+                  className="absolute inset-0 bg-[#35a7ff] rounded-full z-[-1] shadow-md shadow-[#35a7ff]/25"
                 />
               )}
               <span>{cat} [{count}]</span>
@@ -87,13 +83,13 @@ export const TechProjectsPage: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="py-10 sm:py-12 group transition-colors duration-300"
+            className="py-8 sm:py-12 group transition-colors duration-300"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
               {/* Left Column: Index Number & Metadata */}
-              <div className="lg:col-span-3 space-y-2">
+              <div className="lg:col-span-3 space-y-1.5 sm:space-y-2">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm sm:text-base text-[#fca311] font-bold tracking-wider">
+                  <span className="font-mono text-xs sm:text-base text-[#fca311] font-bold tracking-wider">
                     № {project.number}
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#ffffff]/30" />
@@ -107,14 +103,14 @@ export const TechProjectsPage: React.FC = () => {
               </div>
 
               {/* Center Column: Core Typographic Identity & Details */}
-              <div className="lg:col-span-6 space-y-3">
+              <div className="lg:col-span-6 space-y-2.5 sm:space-y-3">
                 <Link
                   to={`/projects/technology/${project.slug}`}
                   onMouseEnter={() => setCursorType('hover')}
                   onMouseLeave={resetCursor}
                   className="block group/title"
                 >
-                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#ffffff] group-hover/title:text-[#fca311] transition-colors duration-300">
+                  <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#ffffff] group-hover/title:text-[#fca311] transition-colors duration-300">
                     {project.title}<span className="text-[#fca311]">.</span>
                   </h2>
                 </Link>
@@ -124,7 +120,7 @@ export const TechProjectsPage: React.FC = () => {
                 </p>
 
                 {/* Tech Stack - Clean Dot-Separated Inline List */}
-                <div className="pt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#e5e5e5]/60">
+                <div className="pt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#e5e5e5]/60">
                   {project.techStack.map((tech, i) => (
                     <React.Fragment key={tech}>
                       <span className="hover:text-[#ffffff] transition-colors">{tech}</span>
@@ -137,25 +133,25 @@ export const TechProjectsPage: React.FC = () => {
               </div>
 
               {/* Right Column: Actions */}
-              <div className="lg:col-span-3 flex flex-row lg:flex-col lg:items-end justify-between lg:justify-start gap-4 pt-2 lg:pt-0">
+              <div className="lg:col-span-3 flex flex-row lg:flex-col lg:items-end justify-between lg:justify-start gap-4 pt-3 lg:pt-0 border-t border-[#ffffff]/10 lg:border-t-0">
                 <Link
                   to={`/projects/technology/${project.slug}`}
                   onMouseEnter={() => setCursorType('hover')}
                   onMouseLeave={resetCursor}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#fca311] font-bold hover:text-[#ffffff] transition-colors group/link"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#fca311] font-bold hover:text-[#ffffff] transition-colors group/link py-1"
                 >
                   <span>Read Case Study</span>
                   <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                 </Link>
 
-                <div className="flex items-center gap-4 font-mono text-xs text-[#e5e5e5]/70">
+                <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs text-[#e5e5e5]/70">
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onMouseEnter={() => setCursorType('external')}
                     onMouseLeave={resetCursor}
-                    className="inline-flex items-center gap-1.5 hover:text-[#fca311] transition-colors"
+                    className="inline-flex items-center gap-1.5 hover:text-[#fca311] transition-colors py-1"
                   >
                     <GithubIcon className="w-3.5 h-3.5" />
                     <span>Code</span>
@@ -168,7 +164,7 @@ export const TechProjectsPage: React.FC = () => {
                       rel="noopener noreferrer"
                       onMouseEnter={() => setCursorType('external')}
                       onMouseLeave={resetCursor}
-                      className="inline-flex items-center gap-1.5 hover:text-[#fca311] transition-colors"
+                      className="inline-flex items-center gap-1.5 hover:text-[#fca311] transition-colors py-1"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Live App</span>
@@ -182,11 +178,7 @@ export const TechProjectsPage: React.FC = () => {
       </div>
 
       {/* Footnote Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between pt-8 mt-12 text-xs font-mono text-[#e5e5e5]/50 gap-4">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-[#fca311]" />
-          <span>PRODUCTION SYSTEMS ARCHIVE • 5 VERIFIED PROJECTS</span>
-        </div>
+      <div className="flex flex-col sm:flex-row items-center justify-end pt-8 mt-12 text-xs font-mono text-[#e5e5e5]/50 gap-4">
         <div className="flex items-center gap-4">
           <Link to="/projects/design" className="hover:text-[#fca311] transition-colors flex items-center gap-1">
             <span>Explore Design Dossier</span>

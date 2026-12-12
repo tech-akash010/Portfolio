@@ -4,6 +4,7 @@ import { AnimatePresence } from 'motion/react';
 import { CursorProvider } from './components/CustomCursor/CursorContext';
 import { DynamicBackground, BackgroundTheme } from './components/Background/DynamicBackground';
 import { Preloader } from './components/Preloader/Preloader';
+import { SmoothScroll } from './components/Scroll/SmoothScroll';
 import { Navbar } from './components/Navigation/Navbar';
 import { Footer } from './components/Footer/Footer';
 import { PageTransition } from './components/Transitions/PageTransition';
@@ -16,6 +17,7 @@ import { DesignProjectsPage } from './pages/Projects/DesignProjectsPage';
 import { TechProjectsPage } from './pages/Projects/TechProjectsPage';
 import { ProjectDetailPage } from './pages/Projects/ProjectDetailPage';
 import { AboutPage } from './pages/About/AboutPage';
+import { BlogsPage } from './pages/Blog/BlogsPage';
 import { ConnectPage } from './pages/Connect/ConnectPage';
 import { NotFoundPage } from './pages/NotFound/NotFoundPage';
 
@@ -40,9 +42,11 @@ const BackgroundManager: React.FC = () => {
   } else if (pathname.startsWith('/projects/design')) {
     theme = 'editorial';
   } else if (pathname.startsWith('/projects/technology')) {
-    theme = 'midnight';
+    theme = 'sky';
+  } else if (pathname.startsWith('/blog')) {
+    theme = 'sky';
   } else if (pathname === '/about') {
-    theme = 'lapis';
+    theme = 'emerald';
   } else if (pathname === '/connect') {
     theme = 'ocean';
   }
@@ -103,6 +107,24 @@ const AnimatedRoutes: React.FC = () => {
           }
         />
 
+        {/* Writings & Dispatches / Blog */}
+        <Route
+          path="/blog"
+          element={
+            <PageTransition>
+              <BlogsPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/blogs"
+          element={
+            <PageTransition>
+              <BlogsPage />
+            </PageTransition>
+          }
+        />
+
         {/* About Me */}
         <Route
           path="/about"
@@ -142,13 +164,14 @@ export default function App() {
     <BrowserRouter>
       <CursorProvider>
         <ScrollToTop />
+        <SmoothScroll />
         <Preloader />
         <BackgroundManager />
 
-        {/* Global Springy Ribbons that trail the cursor across every page */}
-        <div className="fixed inset-0 pointer-events-none z-20 overflow-hidden" aria-hidden="true">
+        {/* Global Springy Ribbons that trail the cursor across every page - desktop only to preserve mobile 60fps touch scrolling & battery */}
+        <div className="fixed inset-0 pointer-events-none z-20 overflow-hidden hidden md:block" aria-hidden="true">
           <Ribbons
-            colors={['#fca311', '#14213d', '#ffffff']}
+            colors={['#fca311', '#ffffff', '#000000']}
             thickness={36}
             length={2.4}
             shape="lens"

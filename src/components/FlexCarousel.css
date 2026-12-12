@@ -32,11 +32,11 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 22px);
+  top: calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 16px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   padding: 0 16px;
   pointer-events: none;
   text-align: center;
@@ -49,7 +49,7 @@
   align-items: center;
   max-width: 100%;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 18px;
+  font-size: clamp(15px, 4vw, 18px);
   font-weight: 700;
   line-height: 1.35;
   color: #ffffff;
@@ -61,7 +61,7 @@
   font-family: var(--font-editorial, 'Playfair Display', Georgia, serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 14px;
+  font-size: clamp(12px, 3.2vw, 14px);
   color: #e5e5e5;
   opacity: 0.8;
   margin-top: 2px;

@@ -22,41 +22,41 @@ export const Toolkit: React.FC = () => {
   };
 
   return (
-    <section id="toolkit" className="py-24 px-6 sm:px-8 md:px-12 max-w-7xl mx-auto border-t border-[#ffffff]/15">
+    <section id="toolkit" className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto border-t border-[#ffffff]/15">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#ffffff]/15 pb-6 mb-12 gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#ffffff]/15 pb-6 mb-8 sm:mb-12 gap-3 sm:gap-4">
         <div>
-          <h2 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-[#ffffff]">
+          <h2 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-[#ffffff]">
             MY TOOLKIT<span className="text-[#fca311]">.</span>
           </h2>
         </div>
         <p className="font-mono text-xs text-[#e5e5e5]/70 max-w-xs leading-relaxed">
-          Structured capabilities across engineering, visual craft, and developer workflow. Hover any logo to inspect details.
+          Structured capabilities across engineering, visual craft, and developer workflow. Tap or hover any logo to inspect details.
         </p>
       </div>
 
       {/* Structured Category Rows with Thin Dividers */}
-      <div className="space-y-12">
+      <div className="space-y-8 sm:space-y-12">
         {skillsData.map((category) => (
           <div
             key={category.id}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10 border-b border-[#ffffff]/15 items-start"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 pb-8 sm:pb-10 border-b border-[#ffffff]/15 items-start"
           >
             {/* Category Label Col */}
             <div className="lg:col-span-3">
               <div className="flex items-center gap-2 mb-1">
                 {getCategoryIcon(category.id)}
-                <h3 className="font-display text-xl font-bold tracking-tight text-[#ffffff]">
+                <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#ffffff]">
                   {category.title}
                 </h3>
               </div>
-              <p className="font-mono text-[11px] text-[#e5e5e5]/60 mt-1">
+              <p className="font-mono text-[11px] text-[#e5e5e5]/60 mt-0.5 sm:mt-1">
                 {category.subtitle}
               </p>
             </div>
 
             {/* Interactive Skill Logo Grid Col */}
-            <div className="lg:col-span-9 flex flex-wrap gap-3 sm:gap-4 items-center">
+            <div className="lg:col-span-9 flex flex-wrap gap-2.5 sm:gap-4 items-center">
               {category.skills.map((skill) => {
                 const isSelected = activeSkill?.name === skill.name;
 
@@ -74,7 +74,7 @@ export const Toolkit: React.FC = () => {
                     onMouseLeave={() => {
                       resetCursor();
                     }}
-                    className={`group relative p-3 sm:p-3.5 rounded-xl border transition-all duration-300 cursor-pointer flex items-center justify-center ${
+                    className={`group relative p-2.5 sm:p-3.5 rounded-xl border transition-all duration-300 cursor-pointer flex items-center justify-center ${
                       isSelected
                         ? 'bg-[#fca311]/20 border-[#fca311] shadow-lg shadow-[#fca311]/20 scale-105'
                         : 'bg-[#ffffff]/[0.04] border-[#ffffff]/15 hover:border-[#fca311] hover:bg-[#ffffff]/[0.08] hover:-translate-y-1 hover:shadow-md'
@@ -82,7 +82,7 @@ export const Toolkit: React.FC = () => {
                   >
                     <SkillLogo
                       name={skill.name}
-                      className="w-9 h-9 sm:w-11 sm:h-11 transition-transform duration-300 group-hover:scale-110"
+                      className="w-8 h-8 sm:w-11 sm:h-11 transition-transform duration-300 group-hover:scale-110"
                     />
 
                     {/* Minimalist Floating Tooltip on Hover */}

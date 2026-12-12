@@ -7,15 +7,27 @@ export interface TimelineMilestone {
   tags: string[];
 }
 
-export interface ExperienceRole {
-  role: string;
-  organization: string;
+export interface OrganizationRoleItem {
+  title: string;
+  employmentType: string;
   period: string;
-  location: string;
-  type: string;
+  duration?: string;
   description: string;
-  achievements: string[];
   skills: string[];
+}
+
+export type OrganizationLogoStyle = 'square-light' | 'square-dark' | 'wide-dark';
+
+export interface ExperienceOrganization {
+  id: string;
+  organization: string;
+  shortCode: string;
+  logoUrl?: string;
+  logoStyle?: OrganizationLogoStyle;
+  accentColor: string;
+  totalPeriod: string;
+  location: string;
+  roles: OrganizationRoleItem[];
 }
 
 export interface PersonalInterest {
@@ -61,48 +73,109 @@ export const journeyTimeline: TimelineMilestone[] = [
   }
 ];
 
-export const experienceAndLeadership: ExperienceRole[] = [
+export const experienceAndLeadership: ExperienceOrganization[] = [
   {
-    role: 'Creative & Technical Lead',
-    organization: 'GDG On Campus (Google Developer Groups)',
-    period: '2025 — Present',
+    id: 'google-developer-on-campus-aot',
+    organization: 'Google Developer on Campus AOT',
+    shortCode: 'GDG',
+    logoUrl: 'https://raw.githubusercontent.com/tech-akash010/portfolio-assets/5bc97fdb4168bda5e7c3355d885d0ba2384fe1e0/logo_main_light_1x1.png',
+    logoStyle: 'square-light',
+    accentColor: '#35a7ff',
+    totalPeriod: 'Sep 2025 — Present · 1 yr 4 mos',
+    location: 'Academy of Technology, West Bengal',
+    roles: [
+      {
+        title: 'Lead Organizer',
+        employmentType: 'Leadership',
+        period: 'Nov 2026 — Present',
+        duration: '2 mos',
+        description:
+          'Leading campus developer community operations, flagship workshops, speaker coordination, and overall creative & technical direction.',
+        skills: ['Community Leadership', 'Event Operations', 'Creative Direction', 'Public Speaking'],
+      },
+      {
+        title: 'Designer',
+        employmentType: 'Core Team',
+        period: 'Sep 2025 — Nov 2026',
+        duration: '1 yr 3 mos',
+        description:
+          'Designed campaign visuals, speaker cards, event posters, and digital assets across campus developer meetups and study jams.',
+        skills: ['Visual Identity', 'Figma', 'Editorial Posters', 'UI Design'],
+      },
+    ],
+  },
+  {
+    id: 'sccse',
+    organization: 'SCCSE (Student Chapter CSE)',
+    shortCode: 'SC',
+    logoUrl: 'https://raw.githubusercontent.com/tech-akash010/portfolio-assets/5bc97fdb4168bda5e7c3355d885d0ba2384fe1e0/fabicon%201.png',
+    logoStyle: 'square-dark',
+    accentColor: '#fca311',
+    totalPeriod: 'Aug 2026 — Present · 5 mos',
+    location: 'Academy of Technology, West Bengal',
+    roles: [
+      {
+        title: 'Design Lead',
+        employmentType: 'Leadership',
+        period: 'Nov 2026 — Present',
+        duration: '2 mos',
+        description:
+          'Directing visual identity, event branding, poster systems, and UI/UX collateral for departmental workshops, technical sessions, and student initiatives.',
+        skills: ['Design Direction', 'Brand Systems', 'Figma', 'Poster Design'],
+      },
+      {
+        title: 'Design Member',
+        employmentType: 'Core Team',
+        period: 'Aug 2026 — Nov 2026',
+        duration: '4 mos',
+        description:
+          'Crafted social creatives, typography layouts, and promotional graphics supporting chapter announcements and campus tech events.',
+        skills: ['Visual Design', 'Typography', 'Social Collateral'],
+      },
+    ],
+  },
+  {
+    id: 'algorand-blockchain-club',
+    organization: 'Algorand Blockchain Club',
+    shortCode: 'AL',
+    logoUrl: 'https://raw.githubusercontent.com/tech-akash010/portfolio-assets/5bc97fdb4168bda5e7c3355d885d0ba2384fe1e0/LOGO%20white.png',
+    logoStyle: 'wide-dark',
+    accentColor: '#4ad66d',
+    totalPeriod: 'Sep 2026 — Present · 4 mos',
     location: 'West Bengal, India',
-    type: 'Community Leadership',
-    description: 'Leading creative direction, brand identity, and technical speaker workshops for an active student developer ecosystem of over 500 members.',
-    achievements: [
-      'Art-directed and standardized brand visual collateral across digital social channels and campus event physical banners',
-      'Mentored 100+ junior students in modern web fundamentals (JavaScript, React, Tailwind CSS)',
-      'Spearheaded promotional design and registration logistics for the flagship annual hackathon'
+    roles: [
+      {
+        title: 'Design Lead',
+        employmentType: 'Leadership',
+        period: 'Sep 2026 — Present',
+        duration: '4 mos',
+        description:
+          'Shaping web3 visual storytelling, educational deck design, and brand identity for blockchain sessions and builder meetups.',
+        skills: ['Design Systems', 'Presentation Design', 'Brand Identity', 'Figma'],
+      },
     ],
-    skills: ['Community Organizing', 'Creative Direction', 'Public Speaking', 'React', 'Figma']
   },
   {
-    role: 'Independent Designer & Software Developer',
-    organization: 'Self-Directed / Freelance',
-    period: '2024 — Present',
-    location: 'India',
-    type: 'Creative Practice',
-    description: 'Collaborating with early-stage founders, student startups, and open-source communities to build responsive websites, distinct brand identities, and custom digital tools.',
-    achievements: [
-      'Delivered end-to-end web applications and high-fidelity prototypes for client initiatives',
-      'Created custom poster prints, typography experiments, and digital illustrations exhibited on creative forums',
-      'Maintained 100% on-time project delivery with focus on pixel precision and performance'
+    id: 'innovatex-engineers-community',
+    organization: 'InnovateX Engineers Community',
+    shortCode: 'IX',
+    logoUrl: 'https://raw.githubusercontent.com/tech-akash010/portfolio-assets/5bc97fdb4168bda5e7c3355d885d0ba2384fe1e0/logo%20white%20transparent%206kx6k%203.png',
+    logoStyle: 'wide-dark',
+    accentColor: '#fca311',
+    totalPeriod: 'Jun 2026 — Present · 7 mos',
+    location: 'India · Remote',
+    roles: [
+      {
+        title: 'Design Lead',
+        employmentType: 'Leadership',
+        period: 'Jun 2026 — Present',
+        duration: '7 mos',
+        description:
+          'Leading community brand systems, web interface prototypes, and visual campaigns for engineering discussions and collaborative hack events.',
+        skills: ['UI/UX Design', 'Design Direction', 'Figma', 'Visual Systems'],
+      },
     ],
-    skills: ['UI/UX Design', 'Full-Stack Development', 'Brand Strategy', 'Performance Optimization']
   },
-  {
-    role: 'Core Member & Event Coordinator',
-    organization: 'Campus Technical & Cultural Fest Committee',
-    period: '2024 — 2025',
-    location: 'Academy of Technology',
-    type: 'Campus Leadership',
-    description: 'Coordinated event staging, design assets, and attendee onboarding for inter-college competitive coding contests and design challenges.',
-    achievements: [
-      'Managed live registration desk and schedule dispatch for over 1,200 attendees',
-      'Designed print badges, certificates, and trophy collateral in compliance with institution branding'
-    ],
-    skills: ['Event Planning', 'Operations', 'Print Production', 'Team Collaboration']
-  }
 ];
 
 export const educationDetails = {
