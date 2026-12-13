@@ -480,58 +480,58 @@ export const techProjects: TechProject[] = [
     title: 'Structo',
     year: '2026',
     category: 'technology',
-    subcategory: 'Developer Tools',
-    tagline: 'Visual codebase architecture analyzer and dependency grapher',
-    description: 'A developer tool that parses source directories, extracts abstract syntax trees, and renders interactive 2D node graphs visualizing circular dependencies, bundle weight, and file couplings.',
-    coverImage: '/tech/structo.svg',
+    subcategory: 'AI Applications',
+    tagline: 'Interactive DSA learning platform powered by a dedicated AI tutor',
+    description: 'An interactive Data Structures and Algorithms learning platform featuring an AI agent specifically focused on teaching DSA concepts alongside visualizers, curated problems, and quizzes.',
+    coverImage: '/figma-assets/tech-structo.png',
     featured: true,
     featuredOrder: 2,
-    problemStatement: 'As software projects grow, mental models of how components and modules interconnect deteriorate, leading to unintentional cyclic imports, hidden bottlenecks, and bloated bundles.',
-    solution: 'Built a lightweight CLI and companion web visualizer that scans repositories, builds an in-memory dependency DAG (Directed Acyclic Graph), and renders high-density interactive graph topologies.',
-    techStack: ['TypeScript', 'React 19', 'Canvas API', 'Node.js', 'D3.js Force', 'Vite'],
+    problemStatement: 'Learning Data Structures and Algorithms from static textbooks and scattered problem lists makes it difficult to build spatial intuition or get step-by-step personalized guidance when stuck.',
+    solution: 'Built an interactive DSA learning platform centered around a specialized AI tutor agent that walks learners through trees, graphs, sorting, and dynamic programming alongside interactive visualizers, coding problems, and quizzes.',
+    techStack: ['React 19', 'TypeScript', 'AI Tutor Agent', 'Tailwind CSS', 'Vite'],
     architecture: {
-      overview: 'Two-part architecture: a high-speed CLI parsing module and an interactive WebGL/Canvas visualization front-end.',
+      overview: 'Topic-driven learning workspace combining an AI DSA teaching agent, visual execution traces, and practice assessments.',
       layers: [
         {
-          title: 'Parser Core (CLI)',
-          description: 'Babel/TypeScript AST traversal engine that maps import/export specifiers across project files.',
-          tech: 'TypeScript, @babel/parser, fast-glob'
+          title: 'AI DSA Tutor Agent',
+          description: 'Context-aware AI teaching assistant focused specifically on explaining DSA intuition, time/space complexity, and dry-run walkthroughs.',
+          tech: 'LLM Prompt Architecture, Streaming UI'
         },
         {
-          title: 'Graph Engine',
-          description: 'Force-directed physics simulation executing on an HTML5 2D Canvas for 60fps interaction at 5,000+ nodes.',
-          tech: 'D3 Force Simulation, HTML5 Canvas'
+          title: 'Algorithm Visualizers',
+          description: 'Interactive step-by-step visual representations for core data structures, traversals, and sorting mechanics.',
+          tech: 'React 19, TypeScript, Custom State Traces'
         },
         {
-          title: 'Inspection Dashboard',
-          description: 'Interactive side-panel detailing cyclomatic complexity, incoming/outgoing edges, and circular loops.',
-          tech: 'React 19, Tailwind CSS'
+          title: 'Problems & Quizzes Engine',
+          description: 'Structured practice sets and topic quizzes organized by Data Structures and Algorithms syllabus milestones.',
+          tech: 'TypeScript, Tailwind CSS'
         }
       ]
     },
     keyFeatures: [
       {
-        title: 'Instant Cycle Detection',
-        description: 'Tarjan’s strongly connected components algorithm highlights dangerous circular imports in bright orange.'
+        title: 'Dedicated AI DSA Tutor',
+        description: 'Conversational AI mentor tailored to breaking down complex algorithms step-by-step rather than giving away raw answers.'
       },
       {
-        title: 'Bundle Weight Heatmap',
-        description: 'Visual node sizing proportional to lines of code and estimated compiled bundle bytes.'
+        title: 'Interactive Visualizers',
+        description: 'Visual stepping through data structures and algorithm state transitions for clearer mental models.'
       },
       {
-        title: 'Export to SVG / JSON',
-        description: 'One-click export of architecture diagrams for technical documentation and pull request reviews.'
+        title: 'Curated Problems & Quizzes',
+        description: 'Topic-by-topic problem bank and concept quizzes to test understanding immediately after learning.'
       }
     ],
     keyImplementationDetails: [
-      'Engineered custom canvas spatial indexing (QuadTree) for instant hover hit-testing of thousands of nodes',
-      'Implemented smooth camera pan-and-zoom with inertia and zero frame drops',
-      'Created zero-dependency standalone HTML report output bundle'
+      'Structured topic sidebar organizing foundational to advanced Data Structures and Algorithms modules',
+      'Built custom AI tutoring prompts tuned for Socratic DSA explanation and complexity analysis',
+      'Integrated practice quizzes and visualizers directly inside a unified distraction-free learning canvas'
     ],
     challengesAndLearnings: [
       {
-        challenge: 'Canvas render performance dropping during intense physics layout calculations for large codebases.',
-        learning: 'Offloaded layout computation to a background Web Worker, keeping the main UI thread completely responsive at 60fps.'
+        challenge: 'Keeping AI explanations grounded in step-by-step algorithmic intuition rather than dumping generic solutions.',
+        learning: 'Designed structured prompt guardrails and topic-scoped context so the AI tutor guides learners conceptually through each problem.'
       }
     ],
     githubUrl: 'https://github.com/tech-akash010/structo',
@@ -545,57 +545,57 @@ export const techProjects: TechProject[] = [
     year: '2025',
     category: 'technology',
     subcategory: 'Web Applications',
-    tagline: 'Interactive travel navigation & scenic roadway intelligence',
-    description: 'A modern web platform for driving enthusiasts and road trippers to map, curate, review, and experience scenic highway routes with real-time weather and road-surface metrics.',
-    coverImage: '/tech/rayofroads.svg',
+    tagline: 'Official website for my travel channel showcasing journeys & road stories',
+    description: 'The dedicated web platform for the RayOfRoads travel channel—built to showcase road journeys, travel stories, visual journals, and photography from every route.',
+    coverImage: '/figma-assets/tech-rayofroads.png',
     featured: true,
     featuredOrder: 3,
-    problemStatement: 'Conventional GPS tools optimize strictly for the shortest commute time, leading travelers through congested bypasses while completely missing breathtaking scenic highways and traveler-friendly rest stops.',
-    solution: 'Constructed an exploration-first navigation platform that calculates "Scenic Index" scores based on elevation variance, tree cover, curvature density, and verified road-condition community notes.',
-    techStack: ['React 19', 'TypeScript', 'Mapbox GL', 'Tailwind CSS', 'Open-Meteo API', 'Node.js'],
+    problemStatement: 'Social feeds scatter road trip films, photography, and written travel notes across ephemeral timelines, making it hard to present full journeys as lasting editorial stories.',
+    solution: 'Built a dedicated cinematic storytelling website for the RayOfRoads travel channel uniting written travel journals, curated photo galleries, and dispatches from each journey.',
+    techStack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Editorial Media', 'Vite'],
     architecture: {
-      overview: 'Interactive geospatial web app combining tile mapping, elevation profile computation, and dynamic waypoints.',
+      overview: 'Media-first editorial storytelling website built around full-bleed visual framing and structured travel archives.',
       layers: [
         {
-          title: 'Geospatial Canvas',
-          description: 'Vector tile map rendering customized with the signature Swiss dark and golden styling.',
-          tech: 'Mapbox GL JS, GeoJSON'
+          title: 'Story & Journal Archive',
+          description: 'Long-form travel dispatches chronicling road trips, places, and experiences along the way.',
+          tech: 'React 19, TypeScript'
         },
         {
-          title: 'Route Optimizer',
-          description: 'Curvature and elevation analysis algorithms that rate routes for scenic value.',
-          tech: 'Turf.js, Polyline decoding'
+          title: 'Cinematic Gallery Layer',
+          description: 'Responsive high-contrast visual showcases highlighting landscapes and moments captured on the road.',
+          tech: 'Tailwind CSS, Responsive Media Grid'
         },
         {
-          title: 'Weather & Surface Feed',
-          description: 'Live atmospheric weather and road condition integration for route segments.',
-          tech: 'Open-Meteo API, Local caching'
+          title: 'Channel Hub & Navigation',
+          description: 'Dedicated Journal, Gallery, Visionaries, and Connect sections linking visitors with the travel channel.',
+          tech: 'React Router, Custom Typography'
         }
       ]
     },
     keyFeatures: [
       {
-        title: 'Scenic Index Scoring',
-        description: 'Algorithmic calculation evaluating mountain elevation gains, hairpin turns, and forested stretches.'
+        title: 'Travel Stories & Journal',
+        description: 'Editorial write-ups documenting memorable highways, mountain passes, and real experiences from each trip.'
       },
       {
-        title: 'Elevation Profile Graph',
-        description: 'Interactive SVG cross-section visualizing climbs, descents, and scenic vista points.'
+        title: 'Journey Photo Gallery',
+        description: 'Curated visual archive designed to let landscape photography and road frames breathe full-bleed.'
       },
       {
-        title: 'Bespoke Cartographic Theme',
-        description: 'Custom-designed Swiss map palette matching the portfolio’s dark (#000000) and amber gold (#fca311) accents.'
+        title: 'Cinematic Visual Direction',
+        description: 'Atmospheric dark palette paired with classic serif headlines ("Storytelling Through Every Road").'
       }
     ],
     keyImplementationDetails: [
-      'Rendered custom GeoJSON layers with gradient stroke coloring based on surface quality',
-      'Engineered offline GPX route file export for motorcycle handlebar GPS units',
-      'Maintained fluid touch navigation for mobile tablet cockpit mounting'
+      'Crafted full-viewport hero framing with editorial serif typography and subtle scroll cues',
+      'Organized journeys cleanly across Journal, Gallery, Visionaries, and Connect routes',
+      'Optimized high-resolution travel photography loading for smooth mobile and desktop viewing'
     ],
     challengesAndLearnings: [
       {
-        challenge: 'Handling dense polyline coordinates without crashing browser memory on long 1,000km routes.',
-        learning: 'Employed the Douglas-Peucker line simplification algorithm to reduce coordinate points by 80% without visible loss of road fidelity.'
+        challenge: 'Balancing rich, full-bleed travel photography with fast page load times and clean typography.',
+        learning: 'Paired disciplined dark atmospheric overlays with progressive image loading so titles remain crisp and readable over any road photograph.'
       }
     ],
     githubUrl: 'https://github.com/tech-akash010/rayofroads',

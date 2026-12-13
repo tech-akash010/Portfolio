@@ -206,42 +206,37 @@ export const ProjectVisualPreview: React.FC<ProjectVisualPreviewProps> = ({
         <div className={`relative w-full h-full bg-[#14213d] text-[#ffffff] p-6 flex flex-col justify-between overflow-hidden select-none ${className}`}>
           <div className="flex items-center justify-between border-b border-[#ffffff]/15 pb-3">
             <span className="font-mono text-[10px] text-[#fca311] uppercase tracking-wider">
-              STRUCTO // AST TOPOLOGY
+              STRUCTO // AI DSA TUTOR
             </span>
             <span className="font-mono text-[9px] text-[#e5e5e5]/50">
-              60 FPS RENDERER
+              INTERACTIVE LEARNING
             </span>
           </div>
 
-          {/* Interactive DAG Radar Diagram */}
+          {/* Interactive DSA Tree & AI Tutor Node Diagram */}
           <div className="my-auto py-3 relative flex items-center justify-center">
             <svg viewBox="0 0 200 120" className="w-full h-28">
-              {/* Concentric radar rings */}
-              <circle cx="100" cy="60" r="50" stroke="#ffffff" strokeWidth="0.5" strokeDasharray="2 4" opacity="0.3" />
-              <circle cx="100" cy="60" r="30" stroke="#fca311" strokeWidth="0.8" opacity="0.4" />
-              <line x1="20" y1="60" x2="180" y2="60" stroke="#ffffff" strokeWidth="0.5" opacity="0.2" />
-              <line x1="100" y1="10" x2="100" y2="110" stroke="#ffffff" strokeWidth="0.5" opacity="0.2" />
+              <circle cx="100" cy="60" r="50" stroke="#ffffff" strokeWidth="0.5" strokeDasharray="2 4" opacity="0.25" />
+              <line x1="100" y1="26" x2="62" y2="58" stroke="#fca311" strokeWidth="1.5" />
+              <line x1="100" y1="26" x2="138" y2="58" stroke="#ffffff" strokeWidth="1.2" opacity="0.6" />
+              <line x1="62" y1="58" x2="42" y2="90" stroke="#ffffff" strokeWidth="1" opacity="0.45" />
+              <line x1="62" y1="58" x2="82" y2="90" stroke="#fca311" strokeWidth="1.5" />
+              <line x1="138" y1="58" x2="158" y2="90" stroke="#ffffff" strokeWidth="1" opacity="0.45" />
 
-              {/* Connected node cluster */}
-              <line x1="50" y1="40" x2="90" y2="60" stroke="#fca311" strokeWidth="1.5" />
-              <line x1="90" y1="60" x2="140" y2="40" stroke="#ffffff" strokeWidth="1" opacity="0.5" />
-              <line x1="90" y1="60" x2="110" y2="90" stroke="#fca311" strokeWidth="1.5" strokeDasharray="3 2" />
-              <line x1="110" y1="90" x2="150" y2="80" stroke="#ffffff" strokeWidth="1" opacity="0.4" />
+              <circle cx="100" cy="26" r="7" fill="#fca311" />
+              <circle cx="62" cy="58" r="6" fill="#fca311" />
+              <circle cx="138" cy="58" r="5" fill="#ffffff" opacity="0.8" />
+              <circle cx="42" cy="90" r="4" fill="#ffffff" opacity="0.6" />
+              <circle cx="82" cy="90" r="5" fill="#fca311" />
+              <circle cx="158" cy="90" r="4" fill="#ffffff" opacity="0.6" />
 
-              {/* Circular warning node */}
-              <circle cx="90" cy="60" r="7" fill="#fca311" />
-              <circle cx="50" cy="40" r="4" fill="#ffffff" />
-              <circle cx="140" cy="40" r="5" fill="#ffffff" opacity="0.7" />
-              <circle cx="110" cy="90" r="6" fill="#fca311" />
-              <circle cx="150" cy="80" r="3.5" fill="#ffffff" opacity="0.5" />
-
-              <text x="100" y="105" fill="#fca311" fontSize="8" fontFamily="monospace">CYCLIC IMPORT DETECTED</text>
+              <text x="64" y="112" fill="#fca311" fontSize="8" fontFamily="monospace">BINARY TREE // STEP 03</text>
             </svg>
           </div>
 
           <div className="flex items-center justify-between font-mono text-[10px] text-[#e5e5e5]/60 border-t border-[#ffffff]/15 pt-3">
-            <span>NODES: 1,482</span>
-            <span className="text-[#fca311]">TARJAN'S SCC: OK</span>
+            <span>AI TUTOR: ACTIVE</span>
+            <span className="text-[#fca311]">VISUALIZERS &amp; QUIZZES</span>
           </div>
         </div>
       );
@@ -251,17 +246,16 @@ export const ProjectVisualPreview: React.FC<ProjectVisualPreviewProps> = ({
         <div className={`relative w-full h-full bg-[#14213d] text-[#ffffff] p-6 flex flex-col justify-between overflow-hidden select-none ${className}`}>
           <div className="flex items-center justify-between border-b border-[#ffffff]/15 pb-3">
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#e5e5e5]/70">
-              RAYOFROADS // CARTOGRAPHY
+              RAY OF ROADS // TRAVEL CHANNEL
             </span>
             <span className="font-mono text-[10px] text-[#fca311] font-bold">
-              ELEVATION +1,840M
+              ROAD STORIES
             </span>
           </div>
 
-          {/* Contour Lines Elevation Profile */}
+          {/* Cinematic Mountain Journey Frame */}
           <div className="my-auto py-2">
             <svg viewBox="0 0 200 80" className="w-full h-24">
-              {/* Mountain Contour Curves */}
               <path
                 d="M 10 70 Q 50 10, 90 40 T 170 20 L 190 70 Z"
                 fill="#000000"
@@ -275,18 +269,17 @@ export const ProjectVisualPreview: React.FC<ProjectVisualPreviewProps> = ({
                 stroke="#fca311"
                 strokeWidth="2"
               />
-              {/* Waypoint markers */}
               <circle cx="110" cy="50" r="4" fill="#fca311" />
               <circle cx="110" cy="50" r="7" stroke="#fca311" strokeWidth="1" fill="none" />
               <text x="120" y="48" fill="#ffffff" fontSize="8" fontFamily="monospace" fontWeight="bold">
-                SCENIC VISTA #04
+                JOURNEY CHAPTER #04
               </text>
             </svg>
           </div>
 
           <div className="flex items-center justify-between font-mono text-[10px] border-t border-[#ffffff]/15 pt-3 text-[#e5e5e5]/70">
-            <span>SCENIC SCORE: 9.6/10</span>
-            <span className="text-[#fca311]">ROUTE: CURVATURE 84%</span>
+            <span>JOURNAL &amp; GALLERY</span>
+            <span className="text-[#fca311]">CINEMATIC STORIES</span>
           </div>
         </div>
       );

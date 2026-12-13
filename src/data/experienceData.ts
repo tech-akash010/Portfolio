@@ -59,7 +59,7 @@ export const journeyTimeline: TimelineMilestone[] = [
     year: '2026',
     title: 'Maturity, Leadership & Real-World Building',
     subtitle: 'Building digital experiences, refining technical skills & leading community initiatives',
-    description: 'Developing high-impact web applications, architecting developer tools like Structo, organizing large-scale developer workshops with GDG On Campus, and crafting art-directed digital identities.',
+    description: 'Developing high-impact web applications, building AI learning platforms like Structo, organizing large-scale developer workshops with GDG On Campus, and crafting art-directed digital identities.',
     status: 'in-progress',
     tags: ['Full-Stack Engineering', 'Design Systems', 'Open Source', 'Community Leadership']
   },
@@ -204,7 +204,7 @@ export const personalInterests: PersonalInterest[] = [
   {
     title: 'Travel & Cartography',
     subtitle: 'Exploring highways and mountain terrains',
-    description: 'Drawn to road trips, winding passes, and the quiet beauty of uncharted routes. This passion directly inspired the RayOfRoads navigation platform.',
+    description: 'Drawn to road trips, winding passes, and the quiet beauty of uncharted routes—stories captured across my RayOfRoads travel channel and website.',
     tag: 'EXPLORATION',
     iconName: 'Compass'
   },

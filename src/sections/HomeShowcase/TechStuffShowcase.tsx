@@ -15,7 +15,7 @@ const TECH_SHOWCASE_SLIDES: TechShowcaseSlide[] = [
   {
     slug: 'structo',
     title: 'Structo',
-    subcategory: 'Developer Tools',
+    subcategory: 'AI & Education',
     src: '/figma-assets/tech-structo.png',
     nodeId: '933:524',
   },
@@ -29,7 +29,7 @@ const TECH_SHOWCASE_SLIDES: TechShowcaseSlide[] = [
   {
     slug: 'rayofroads',
     title: 'RayOfRoads',
-    subcategory: 'Web Applications',
+    subcategory: 'Travel & Storytelling',
     src: '/figma-assets/tech-rayofroads.png',
     nodeId: '933:526',
   },
